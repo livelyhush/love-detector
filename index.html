@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI脱单检测仪</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2em;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+    #loading {
+      margin-top: 30px;
+      font-size: 1.5em;
+      display: none;
+    }
+    #result {
+      margin-top: 40px;
+      font-size: 2em;
+      display: none;
+      color: #fff;
+    }
+    button {
+      background: #ff6b81;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #ff4757;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 AI脱单检测仪</h1>
+  <p>今天是光棍节，来看看你的脱单指数吧～</p>
+  <button id="startBtn">开始检测</button>
+  <div id="loading">AI正在深度分析你的恋爱潜力...</div>
+  <div id="result"></div>
+
+  <script>
+    const btn = document.getElementById("startBtn");
+    const loading = document.getElementById("loading");
+    const result = document.getElementById("result");
+    const funnyResults = [
+      "检测结果：你是光棍界的天花板💪",
+      "分析完毕：你离脱单只差一个对象！😎",
+      "系统评估：光棍等级MAX🔥",
+      "AI提示：你不需要脱单，你就是单身艺术品🎨",
+      "检测结果：今年光棍节你依然闪亮单身💖",
+      "预测结果：下一次恋爱将在2099年💀"
+    ];
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      loading.style.display = "block";
+      let dots = 0;
+      const dotTimer = setInterval(() => {
+        dots = (dots + 1) % 4;
+        loading.textContent = "AI正在深度分析你的恋爱潜力" + ".".repeat(dots);
+      }, 500);
+
+      setTimeout(() => {
+        clearInterval(dotTimer);
+        loading.style.display = "none";
+        const res = funnyResults[Math.floor(Math.random() * funnyResults.length)];
+        result.textContent = res;
+        result.style.display = "block";
+        document.body.style.background = "linear-gradient(135deg, #ff6b81, #f8a5c2)";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
